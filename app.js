@@ -1,18 +1,18 @@
 const categories = ["All", "Music", "Gaming", "Live", "Mixes", "Web development", "Recently uploaded", "Watched", "New to you"];
 
 const videos = [
-  { title: "Build a beautiful website from scratch", channel: "Code with Sam", initials: "S", color: "#3974a8", views: "248K views", age: "2 days ago", duration: "18:42", category: "Web development", image: "photo-1498050108023-c5249f4df085", alt: "Laptop open to a web development workspace" },
-  { title: "The calmest places to visit this summer", channel: "Wander Journal", initials: "W", color: "#a65f46", views: "1.2M views", age: "1 week ago", duration: "24:08", category: "Travel", image: "photo-1500530855697-b586d89ba3ee", alt: "Sunlit mountain landscape" },
-  { title: "How I organize my life with a simple system", channel: "Aarav Creates", initials: "A", color: "#68855a", views: "87K views", age: "5 days ago", duration: "12:16", category: "Productivity", image: "photo-1516321318423-f06f85e504b3", alt: "Notebook and laptop on a desk" },
-  { title: "We built a game in 48 hours", channel: "Pixel Party", initials: "P", color: "#8b5cc4", views: "563K views", age: "3 days ago", duration: "31:27", category: "Gaming", image: "photo-1511512578047-dfb367046420", alt: "Colorful gaming setup" },
-  { title: "Inside a creative studio making big ideas", channel: "Studio Notes", initials: "N", color: "#bb7853", views: "314K views", age: "6 days ago", duration: "16:51", category: "Design", image: "photo-1519389950473-47ba0277781c", alt: "Creative team working together" },
-  { title: "Late night electronic session — live", channel: "Room For Sound", initials: "R", color: "#527d91", views: "Live now", age: "", duration: "LIVE", category: "Live", image: "photo-1470225620780-dba8ba36b745", alt: "Live music lighting over a crowd" },
-  { title: "A beginner's guide to learning guitar", channel: "Maya Makes Music", initials: "M", color: "#bc664a", views: "729K views", age: "2 weeks ago", duration: "20:34", category: "Music", image: "photo-1510915361894-db8b60106cb1", alt: "Guitar resting beside a music notebook" },
-  { title: "Can this tiny desk setup do everything?", channel: "Desk Mode", initials: "D", color: "#568b84", views: "96K views", age: "1 day ago", duration: "14:09", category: "Technology", image: "photo-1484417894907-623942c8ee29", alt: "Compact home workstation" },
-  { title: "The most satisfying cozy game builds", channel: "Soft Pixel", initials: "S", color: "#c58157", views: "402K views", age: "4 days ago", duration: "27:05", category: "Gaming", image: "photo-1550745165-9bc0b252726f", alt: "Retro gaming screen and controller" },
-  { title: "A quiet morning in the mountains", channel: "Outside In", initials: "O", color: "#628d64", views: "1.8M views", age: "3 weeks ago", duration: "09:48", category: "Travel", image: "photo-1500534623283-312aade485b7", alt: "Open mountain valley at sunrise" },
-  { title: "Make your first app with JavaScript", channel: "Code with Sam", initials: "S", color: "#3974a8", views: "183K views", age: "1 week ago", duration: "22:11", category: "Web development", image: "photo-1531297484001-80022131f5a1", alt: "Laptop showing code on a desk" },
-  { title: "A playlist for getting into the flow", channel: "Good Hours", initials: "G", color: "#956698", views: "640K views", age: "1 month ago", duration: "48:30", category: "Music", image: "photo-1493225457124-a3eb161ffa5f", alt: "Musician performing on stage" },
+  { title: "Build a beautiful website from scratch", channel: "Code with Sam", initials: "S", color: "#3974a8", views: "248K views", age: "2 days ago", duration: "18:42", category: "Web development", video: "https://www.pexels.com/download/video/6330774/", sourcePage: "https://www.pexels.com/video/close-up-view-of-a-man-doing-computer-programming-6330779/", image: "photo-1498050108023-c5249f4df085", alt: "Laptop open to a web development workspace", watched: true },
+  { title: "The calmest places to visit this summer", channel: "Wander Journal", initials: "W", color: "#a65f46", views: "1.2M views", age: "1 week ago", duration: "24:08", category: "Travel", video: "https://www.pexels.com/download/video/5744445/", sourcePage: "https://www.pexels.com/video/rocks-and-waterfall-5744445/", image: "photo-1500530855697-b586d89ba3ee", alt: "Sunlit mountain landscape", watched: true },
+  { title: "How I organize my life with a simple system", channel: "Aarav Creates", initials: "A", color: "#68855a", views: "87K views", age: "5 days ago", duration: "12:16", category: "Productivity", video: "https://www.pexels.com/download/video/6330774/", sourcePage: "https://www.pexels.com/video/close-up-view-of-a-man-doing-computer-programming-6330779/", image: "photo-1516321318423-f06f85e504b3", alt: "Notebook and laptop on a desk" },
+  { title: "We built a game in 48 hours", channel: "Pixel Party", initials: "P", color: "#8b5cc4", views: "563K views", age: "3 days ago", duration: "31:27", category: "Gaming", video: "https://www.pexels.com/download/video/7855729/", sourcePage: "https://www.pexels.com/video/a-person-using-game-controller-while-playing-7855854/", image: "photo-1511512578047-dfb367046420", alt: "Colorful gaming setup", watched: true },
+  { title: "Inside a creative studio making big ideas", channel: "Studio Notes", initials: "N", color: "#bb7853", views: "314K views", age: "6 days ago", duration: "16:51", category: "Design", video: "https://www.pexels.com/download/video/32320383/", sourcePage: "https://www.pexels.com/video/artistic-persona-creating-with-paints-and-brushes-32320383/", image: "photo-1519389950473-47ba0277781c", alt: "Creative team working together" },
+  { title: "Late night electronic session — live", channel: "Room For Sound", initials: "R", color: "#527d91", views: "Live now", age: "", duration: "LIVE", category: "Live", video: "https://www.pexels.com/download/video/7502727/", sourcePage: "https://www.pexels.com/video/crowd-dancing-and-having-fun-listening-to-a-concert-7502882/", image: "photo-1470225620780-dba8ba36b745", alt: "Live music lighting over a crowd" },
+  { title: "A beginner's guide to learning guitar", channel: "Maya Makes Music", initials: "M", color: "#bc664a", views: "729K views", age: "2 weeks ago", duration: "20:34", category: "Music", video: "https://www.pexels.com/download/video/7722992/", sourcePage: "https://www.pexels.com/video/man-playing-guitar-in-a-concert-7722219/", image: "photo-1510915361894-db8b60106cb1", alt: "Guitar resting beside a music notebook" },
+  { title: "Can this tiny desk setup do everything?", channel: "Desk Mode", initials: "D", color: "#568b84", views: "96K views", age: "1 day ago", duration: "14:09", category: "Technology", video: "https://www.pexels.com/download/video/6330774/", sourcePage: "https://www.pexels.com/video/close-up-view-of-a-man-doing-computer-programming-6330779/", image: "photo-1484417894907-623942c8ee29", alt: "Compact home workstation" },
+  { title: "The most satisfying cozy game builds", channel: "Soft Pixel", initials: "S", color: "#c58157", views: "402K views", age: "4 days ago", duration: "27:05", category: "Gaming", video: "https://www.pexels.com/download/video/7855729/", sourcePage: "https://www.pexels.com/video/a-person-using-game-controller-while-playing-7855854/", image: "photo-1550745165-9bc0b252726f", alt: "Retro gaming screen and controller" },
+  { title: "A quiet morning in the mountains", channel: "Outside In", initials: "O", color: "#628d64", views: "1.8M views", age: "3 weeks ago", duration: "09:48", category: "Travel", video: "https://www.pexels.com/download/video/32344075/", sourcePage: "https://www.pexels.com/video/walking-on-a-sunny-city-sidewalk-33632005/", image: "photo-1500534623283-312aade485b7", alt: "Open mountain valley at sunrise" },
+  { title: "Make your first app with JavaScript", channel: "Code with Sam", initials: "S", color: "#3974a8", views: "183K views", age: "1 week ago", duration: "22:11", category: "Web development", video: "https://www.pexels.com/download/video/6330774/", sourcePage: "https://www.pexels.com/video/close-up-view-of-a-man-doing-computer-programming-6330779/", image: "photo-1531297484001-80022131f5a1", alt: "Laptop showing code on a desk" },
+  { title: "A playlist for getting into the flow", channel: "Good Hours", initials: "G", color: "#956698", views: "640K views", age: "1 month ago", duration: "48:30", category: "Music", video: "https://www.pexels.com/download/video/7722992/", sourcePage: "https://www.pexels.com/video/man-playing-guitar-in-a-concert-7722219/", image: "photo-1493225457124-a3eb161ffa5f", alt: "Musician performing on stage" },
 ];
 
 const grid = document.querySelector("#videoGrid");
@@ -39,7 +39,7 @@ function renderCategories() {
 function renderVideos() {
   const query = searchInput.value.trim().toLowerCase();
   const visibleVideos = videos.filter((video) => {
-    const matchesCategory = activeCategory === "All" || video.category.toLowerCase() === activeCategory.toLowerCase() || (activeCategory === "Mixes" && video.category === "Music") || (activeCategory === "Recently uploaded" && ["1 day ago", "2 days ago", "3 days ago"].includes(video.age)) || (activeCategory === "New to you" && ["Travel", "Design", "Technology"].includes(video.category));
+    const matchesCategory = activeCategory === "All" || video.category.toLowerCase() === activeCategory.toLowerCase() || (activeCategory === "Mixes" && video.category === "Music") || (activeCategory === "Recently uploaded" && ["1 day ago", "2 days ago", "3 days ago"].includes(video.age)) || (activeCategory === "Watched" && video.watched) || (activeCategory === "New to you" && ["Travel", "Design", "Technology"].includes(video.category));
     const searchable = `${video.title} ${video.channel} ${video.category}`.toLowerCase();
     return matchesCategory && searchable.includes(query);
   });
@@ -72,11 +72,50 @@ function openVideoPreview(video) {
     <div class="preview-image"><img src="https://images.unsplash.com/${video.image}?auto=format&fit=crop&w=1100&q=85" alt="${video.alt}" /><span class="preview-play" aria-hidden="true">▶</span></div>
     <div class="preview-body"><span class="preview-label">VIDEO PREVIEW</span><h2>${video.title}</h2><p>${video.channel} · ${video.views}${video.age ? ` · ${video.age}` : ""}</p><span class="preview-message">This demo preview shows the video card details. Connect a video source to play content here.</span></div>
   `;
+  dialog.querySelector(".preview-image").innerHTML = `
+    <video class="preview-video" autoplay muted playsinline poster="https://images.unsplash.com/${video.image}?auto=format&fit=crop&w=1100&q=85">
+      <source src="${video.video}" type="video/mp4" />
+    </video>
+    <div class="preview-controls">
+      <button class="preview-toggle" type="button" aria-label="Pause video">Ⅱ</button>
+      <input class="preview-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek video" />
+      <span class="preview-time">0:00 / 0:00</span>
+    </div>
+    <p class="preview-error" hidden>This video could not be loaded. Check your internet connection.</p>
+  `;
+  dialog.querySelector(".preview-message").innerHTML = `Streaming a stock clip from <a href="${video.sourcePage}" target="_blank" rel="noopener noreferrer">Pexels</a>. Video plays muted.`;
   document.body.append(dialog);
   dialog.showModal();
   dialog.querySelector(".preview-close").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
   dialog.addEventListener("close", () => dialog.remove(), { once: true });
+
+  const player = dialog.querySelector(".preview-video");
+  const toggle = dialog.querySelector(".preview-toggle");
+  const seek = dialog.querySelector(".preview-seek");
+  const time = dialog.querySelector(".preview-time");
+  const playerError = dialog.querySelector(".preview-error");
+  const formatTime = (seconds) => {
+    if (!Number.isFinite(seconds)) return "0:00";
+    return `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
+  };
+  const syncTime = () => {
+    const duration = player.duration || 0;
+    time.textContent = `${formatTime(player.currentTime)} / ${formatTime(duration)}`;
+    seek.value = duration ? String((player.currentTime / duration) * 100) : "0";
+  };
+  toggle.addEventListener("click", () => {
+    if (player.paused) player.play().catch(() => { playerError.hidden = false; });
+    else player.pause();
+  });
+  player.addEventListener("play", () => { toggle.textContent = "Ⅱ"; toggle.setAttribute("aria-label", "Pause video"); });
+  player.addEventListener("pause", () => { toggle.textContent = "▶"; toggle.setAttribute("aria-label", "Play video"); });
+  player.addEventListener("loadedmetadata", syncTime);
+  player.addEventListener("timeupdate", syncTime);
+  player.addEventListener("error", () => { playerError.hidden = false; });
+  seek.addEventListener("input", () => {
+    if (Number.isFinite(player.duration)) player.currentTime = (Number(seek.value) / 100) * player.duration;
+  });
 }
 
 renderCategories();
