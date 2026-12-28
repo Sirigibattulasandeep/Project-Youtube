@@ -1,0 +1,150 @@
+const categories = ["All", "Music", "Gaming", "Live", "Mixes", "Web development", "Recently uploaded", "Watched", "New to you"];
+
+const videos = [
+  { title: "Build a beautiful website from scratch", channel: "Code with Sam", initials: "S", color: "#3974a8", views: "248K views", age: "2 days ago", duration: "18:42", category: "Web development", image: "photo-1498050108023-c5249f4df085", alt: "Laptop open to a web development workspace" },
+  { title: "The calmest places to visit this summer", channel: "Wander Journal", initials: "W", color: "#a65f46", views: "1.2M views", age: "1 week ago", duration: "24:08", category: "Travel", image: "photo-1500530855697-b586d89ba3ee", alt: "Sunlit mountain landscape" },
+  { title: "How I organize my life with a simple system", channel: "Aarav Creates", initials: "A", color: "#68855a", views: "87K views", age: "5 days ago", duration: "12:16", category: "Productivity", image: "photo-1516321318423-f06f85e504b3", alt: "Notebook and laptop on a desk" },
+  { title: "We built a game in 48 hours", channel: "Pixel Party", initials: "P", color: "#8b5cc4", views: "563K views", age: "3 days ago", duration: "31:27", category: "Gaming", image: "photo-1511512578047-dfb367046420", alt: "Colorful gaming setup" },
+  { title: "Inside a creative studio making big ideas", channel: "Studio Notes", initials: "N", color: "#bb7853", views: "314K views", age: "6 days ago", duration: "16:51", category: "Design", image: "photo-1519389950473-47ba0277781c", alt: "Creative team working together" },
+  { title: "Late night electronic session — live", channel: "Room For Sound", initials: "R", color: "#527d91", views: "Live now", age: "", duration: "LIVE", category: "Live", image: "photo-1470225620780-dba8ba36b745", alt: "Live music lighting over a crowd" },
+  { title: "A beginner's guide to learning guitar", channel: "Maya Makes Music", initials: "M", color: "#bc664a", views: "729K views", age: "2 weeks ago", duration: "20:34", category: "Music", image: "photo-1510915361894-db8b60106cb1", alt: "Guitar resting beside a music notebook" },
+  { title: "Can this tiny desk setup do everything?", channel: "Desk Mode", initials: "D", color: "#568b84", views: "96K views", age: "1 day ago", duration: "14:09", category: "Technology", image: "photo-1484417894907-623942c8ee29", alt: "Compact home workstation" },
+  { title: "The most satisfying cozy game builds", channel: "Soft Pixel", initials: "S", color: "#c58157", views: "402K views", age: "4 days ago", duration: "27:05", category: "Gaming", image: "photo-1550745165-9bc0b252726f", alt: "Retro gaming screen and controller" },
+  { title: "A quiet morning in the mountains", channel: "Outside In", initials: "O", color: "#628d64", views: "1.8M views", age: "3 weeks ago", duration: "09:48", category: "Travel", image: "photo-1500534623283-312aade485b7", alt: "Open mountain valley at sunrise" },
+  { title: "Make your first app with JavaScript", channel: "Code with Sam", initials: "S", color: "#3974a8", views: "183K views", age: "1 week ago", duration: "22:11", category: "Web development", image: "photo-1531297484001-80022131f5a1", alt: "Laptop showing code on a desk" },
+  { title: "A playlist for getting into the flow", channel: "Good Hours", initials: "G", color: "#956698", views: "640K views", age: "1 month ago", duration: "48:30", category: "Music", image: "photo-1493225457124-a3eb161ffa5f", alt: "Musician performing on stage" },
+];
+
+const grid = document.querySelector("#videoGrid");
+const chipList = document.querySelector("#chips");
+const searchInput = document.querySelector("#searchInput");
+const emptyState = document.querySelector("#emptyState");
+const toast = document.querySelector("#toast");
+let activeCategory = "All";
+let toastTimer;
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("visible");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("visible"), 2300);
+}
+
+function renderCategories() {
+  chipList.innerHTML = categories.map((category) => `
+    <button class="chip${category === activeCategory ? " selected" : ""}" type="button" aria-pressed="${category === activeCategory}" data-category="${category}">${category}</button>
+  `).join("");
+}
+
+function renderVideos() {
+  const query = searchInput.value.trim().toLowerCase();
+  const visibleVideos = videos.filter((video) => {
+    const matchesCategory = activeCategory === "All" || video.category.toLowerCase() === activeCategory.toLowerCase() || (activeCategory === "Mixes" && video.category === "Music") || (activeCategory === "Recently uploaded" && ["1 day ago", "2 days ago", "3 days ago"].includes(video.age)) || (activeCategory === "New to you" && ["Travel", "Design", "Technology"].includes(video.category));
+    const searchable = `${video.title} ${video.channel} ${video.category}`.toLowerCase();
+    return matchesCategory && searchable.includes(query);
+  });
+
+  grid.innerHTML = visibleVideos.map((video, index) => `
+    <article class="video-card" tabindex="0" role="button" aria-label="Preview ${video.title}" data-video="${videos.indexOf(video)}">
+      <div class="thumbnail-wrap">
+        <img class="thumbnail" src="https://images.unsplash.com/${video.image}?auto=format&fit=crop&w=720&q=80" alt="${video.alt}" loading="${index > 5 ? "lazy" : "eager"}" />
+        <span class="duration">${video.duration}</span>
+      </div>
+      <div class="video-details">
+        <span class="channel-avatar" style="background:${video.color}" aria-hidden="true">${video.initials}</span>
+        <div class="video-copy">
+          <h2 class="video-title">${video.title}</h2>
+          <div class="video-meta">${video.channel} <span aria-hidden="true">✓</span></div>
+          <div class="video-meta">${video.views}${video.age ? ` · ${video.age}` : ""}</div>
+        </div>
+        <button class="video-menu" type="button" aria-label="More options for ${video.title}" data-menu="${videos.indexOf(video)}">⋮</button>
+      </div>
+    </article>
+  `).join("");
+  emptyState.hidden = visibleVideos.length !== 0;
+}
+
+function openVideoPreview(video) {
+  const dialog = document.createElement("dialog");
+  dialog.className = "preview-dialog";
+  dialog.innerHTML = `
+    <button class="preview-close" type="button" aria-label="Close preview">×</button>
+    <div class="preview-image"><img src="https://images.unsplash.com/${video.image}?auto=format&fit=crop&w=1100&q=85" alt="${video.alt}" /><span class="preview-play" aria-hidden="true">▶</span></div>
+    <div class="preview-body"><span class="preview-label">VIDEO PREVIEW</span><h2>${video.title}</h2><p>${video.channel} · ${video.views}${video.age ? ` · ${video.age}` : ""}</p><span class="preview-message">This demo preview shows the video card details. Connect a video source to play content here.</span></div>
+  `;
+  document.body.append(dialog);
+  dialog.showModal();
+  dialog.querySelector(".preview-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener("close", () => dialog.remove(), { once: true });
+}
+
+renderCategories();
+renderVideos();
+
+chipList.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-category]");
+  if (!button) return;
+  activeCategory = button.dataset.category;
+  renderCategories();
+  renderVideos();
+});
+
+document.querySelector("#searchForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  renderVideos();
+  if (searchInput.value.trim()) showToast(`Search results for “${searchInput.value.trim()}”`);
+  searchInput.blur();
+});
+searchInput.addEventListener("input", renderVideos);
+
+grid.addEventListener("click", (event) => {
+  const menu = event.target.closest("[data-menu]");
+  if (menu) {
+    event.stopPropagation();
+    showToast("More video options coming soon");
+    return;
+  }
+  const card = event.target.closest("[data-video]");
+  if (card) openVideoPreview(videos[Number(card.dataset.video)]);
+});
+grid.addEventListener("keydown", (event) => {
+  const card = event.target.closest("[data-video]");
+  if (card && (event.key === "Enter" || event.key === " ")) {
+    event.preventDefault();
+    openVideoPreview(videos[Number(card.dataset.video)]);
+  }
+});
+
+document.querySelector("#menuButton").addEventListener("click", (event) => {
+  const isMobile = window.matchMedia("(max-width: 760px)").matches;
+  if (isMobile) {
+    document.body.classList.toggle("mobile-nav-open");
+    event.currentTarget.setAttribute("aria-expanded", document.body.classList.contains("mobile-nav-open"));
+  } else {
+    document.body.classList.toggle("compact");
+    event.currentTarget.setAttribute("aria-expanded", !document.body.classList.contains("compact"));
+  }
+});
+
+document.querySelector(".sidebar").addEventListener("click", (event) => {
+  const link = event.target.closest("[data-nav]");
+  if (!link) return;
+  event.preventDefault();
+  document.querySelectorAll(".nav-link").forEach((item) => item.classList.remove("active"));
+  link.classList.add("active");
+  if (link.dataset.nav === "Home") {
+    activeCategory = "All";
+    searchInput.value = "";
+    renderCategories();
+    renderVideos();
+  } else {
+    showToast(`${link.dataset.nav} selected`);
+  }
+  if (window.matchMedia("(max-width: 760px)").matches) document.body.classList.remove("mobile-nav-open");
+});
+
+document.querySelector(".voice-button").addEventListener("click", () => showToast("Voice search is not available in this demo"));
+document.querySelector(".create-button").addEventListener("click", () => showToast("Create menu coming soon"));
+document.querySelector(".notification-button").addEventListener("click", () => showToast("You’re all caught up"));
+document.querySelector(".profile-button").addEventListener("click", () => showToast("Account menu coming soon"));
