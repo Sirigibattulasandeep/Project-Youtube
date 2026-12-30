@@ -66,10 +66,15 @@
     </aside>
 
     <main class="main-content" id="home">
+      <section class="page-heading" id="pageHeading" hidden>
+        <h1 id="pageTitle"></h1>
+        <p id="pageDescription"></p>
+      </section>
       <div class="chips-wrap"><div class="chips" id="chips" aria-label="Video categories"></div></div>
       <section class="video-grid" id="videoGrid" aria-label="Recommended videos"></section>
+      <section class="playlist-grid" id="playlistGrid" aria-label="Your playlists" hidden></section>
       <div class="empty-state" id="emptyState" hidden>
-        <div class="empty-icon">⌕</div><h2>No videos found</h2><p>Try a different search or category.</p>
+        <div class="empty-icon">⌕</div><h2 id="emptyTitle">No videos found</h2><p id="emptyMessage">Try a different search or category.</p>
       </div>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>

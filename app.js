@@ -20,8 +20,48 @@ const chipList = document.querySelector("#chips");
 const searchInput = document.querySelector("#searchInput");
 const emptyState = document.querySelector("#emptyState");
 const toast = document.querySelector("#toast");
+const playlistGrid = document.querySelector("#playlistGrid");
+const pageHeading = document.querySelector("#pageHeading");
+const chipsWrap = document.querySelector(".chips-wrap");
 let activeCategory = "All";
+let currentSection = "Home";
 let toastTimer;
+
+const watchedTitles = new Set([
+  "Build a beautiful website from scratch",
+  "The calmest places to visit this summer",
+  "We built a game in 48 hours",
+]);
+const watchLaterTitles = new Set([
+  "The calmest places to visit this summer",
+  "Inside a creative studio making big ideas",
+  "A beginner's guide to learning guitar",
+]);
+const likedTitles = new Set([
+  "Build a beautiful website from scratch",
+  "We built a game in 48 hours",
+  "A beginner's guide to learning guitar",
+]);
+const subscribedChannels = new Set(["Code with Sam", "Wander Journal", "Pixel Party", "Maya Makes Music"]);
+const playlists = [
+  { title: "Watch later", route: "Watch later", description: "Videos saved for another time", titles: [...watchLaterTitles] },
+  { title: "Liked videos", route: "Liked videos", description: "Videos you gave a thumbs up", titles: [...likedTitles] },
+  { title: "Weekend watchlist", route: "Watch later", description: "A few picks for your next break", titles: ["The calmest places to visit this summer", "Inside a creative studio making big ideas", "A beginner's guide to learning guitar"] },
+];
+
+const sectionInfo = {
+  Shorts: ["Shorts", "Quick videos picked for you."],
+  Subscriptions: ["Subscriptions", "Recent videos from channels you follow."],
+  You: ["You", "Your history, saved videos, and playlists."],
+  History: ["History", "Videos you have watched recently."],
+  Playlists: ["Playlists", "Your saved video collections."],
+  "Your videos": ["Your videos", "Your uploads will appear here."],
+  "Watch later": ["Watch later", "Videos you saved for another time."],
+  "Liked videos": ["Liked videos", "Videos you liked."],
+  Trending: ["Trending", "Popular videos people are watching."],
+  Music: ["Music", "Performances and music picks."],
+  Gaming: ["Gaming", "Gaming videos picked for you."],
+};
 
 function showToast(message) {
   toast.textContent = message;
@@ -36,10 +76,66 @@ function renderCategories() {
   `).join("");
 }
 
+function parseViews(views) {
+  const amount = Number.parseFloat(views) || 0;
+  if (views.includes("M")) return amount * 1_000_000;
+  if (views.includes("K")) return amount * 1_000;
+  return amount;
+}
+
+function videosForSection() {
+  const watched = videos.filter((video) => watchedTitles.has(video.title));
+  if (currentSection === "Shorts") return videos.filter((video) => Number(video.duration.split(":")[0]) * 60 + Number(video.duration.split(":")[1]) <= 60);
+  if (currentSection === "Subscriptions") return videos.filter((video) => subscribedChannels.has(video.channel));
+  if (currentSection === "You") return videos.filter((video) => watchedTitles.has(video.title) || watchLaterTitles.has(video.title) || likedTitles.has(video.title));
+  if (currentSection === "History") return watched;
+  if (currentSection === "Watch later") return videos.filter((video) => watchLaterTitles.has(video.title));
+  if (currentSection === "Liked videos") return videos.filter((video) => likedTitles.has(video.title));
+  if (currentSection === "Trending") return [...videos].sort((a, b) => parseViews(b.views) - parseViews(a.views)).slice(0, 8);
+  if (currentSection === "Music") return videos.filter((video) => video.category === "Music");
+  if (currentSection === "Gaming") return videos.filter((video) => video.category === "Gaming");
+  if (currentSection === "Your videos") return [];
+  return videos;
+}
+
+function renderPlaylists() {
+  playlistGrid.innerHTML = playlists.map((playlist) => {
+    const firstVideo = videos.find((video) => video.title === playlist.titles[0]);
+    return `
+      <button class="playlist-card" type="button" data-open-section="${playlist.route}" aria-label="Open ${playlist.title}, ${playlist.titles.length} videos">
+        <div class="playlist-cover">
+          <img src="https://images.unsplash.com/${firstVideo.image}?auto=format&fit=crop&w=720&q=80" alt="" />
+          <span class="playlist-count">${playlist.titles.length} videos</span>
+        </div>
+        <div class="playlist-info"><h2>${playlist.title}</h2><p>${playlist.description}</p><span class="playlist-open">PLAY ALL&nbsp; ▶</span></div>
+      </button>
+    `;
+  }).join("");
+}
+
 function renderVideos() {
+  const info = sectionInfo[currentSection];
+  pageHeading.hidden = currentSection === "Home";
+  if (info) {
+    document.querySelector("#pageTitle").textContent = info[0];
+    document.querySelector("#pageDescription").textContent = info[1];
+  }
+
+  const showingPlaylists = currentSection === "Playlists";
+  playlistGrid.hidden = !showingPlaylists;
+  chipsWrap.hidden = showingPlaylists;
+  grid.hidden = showingPlaylists;
+  grid.classList.toggle("shorts-grid", currentSection === "Shorts");
+  if (showingPlaylists) {
+    renderPlaylists();
+    emptyState.hidden = true;
+    return;
+  }
+
   const query = searchInput.value.trim().toLowerCase();
-  const visibleVideos = videos.filter((video) => {
-    const matchesCategory = activeCategory === "All" || video.category.toLowerCase() === activeCategory.toLowerCase() || (activeCategory === "Mixes" && video.category === "Music") || (activeCategory === "Recently uploaded" && ["1 day ago", "2 days ago", "3 days ago"].includes(video.age)) || (activeCategory === "Watched" && video.watched) || (activeCategory === "New to you" && ["Travel", "Design", "Technology"].includes(video.category));
+  let sectionVideos = videosForSection();
+  const visibleVideos = sectionVideos.filter((video) => {
+    const matchesCategory = activeCategory === "All" || video.category.toLowerCase() === activeCategory.toLowerCase() || (activeCategory === "Mixes" && video.category === "Music") || (activeCategory === "Recently uploaded" && ["1 day ago", "2 days ago", "3 days ago"].includes(video.age)) || (activeCategory === "Watched" && watchedTitles.has(video.title)) || (activeCategory === "New to you" && ["Travel", "Design", "Technology"].includes(video.category));
     const searchable = `${video.title} ${video.channel} ${video.category}`.toLowerCase();
     return matchesCategory && searchable.includes(query);
   });
@@ -62,6 +158,8 @@ function renderVideos() {
     </article>
   `).join("");
   emptyState.hidden = visibleVideos.length !== 0;
+  document.querySelector("#emptyTitle").textContent = currentSection === "Your videos" ? "No videos uploaded yet" : "No videos found";
+  document.querySelector("#emptyMessage").textContent = currentSection === "Your videos" ? "Videos you upload will appear here." : "Try a different search or category.";
 }
 
 function openVideoPreview(video) {
@@ -170,21 +268,31 @@ document.querySelector("#menuButton").addEventListener("click", (event) => {
   }
 });
 
+function navigateToSection(section) {
+  currentSection = section;
+  activeCategory = section === "Music" || section === "Gaming" ? section : "All";
+  searchInput.value = "";
+  document.querySelectorAll(".nav-link[data-nav]").forEach((link) => {
+    link.classList.toggle("active", link.dataset.nav === section);
+  });
+  renderCategories();
+  renderVideos();
+  if (window.matchMedia("(max-width: 760px)").matches) {
+    document.body.classList.remove("mobile-nav-open");
+    document.querySelector("#menuButton").setAttribute("aria-expanded", "false");
+  }
+}
+
 document.querySelector(".sidebar").addEventListener("click", (event) => {
   const link = event.target.closest("[data-nav]");
   if (!link) return;
   event.preventDefault();
-  document.querySelectorAll(".nav-link").forEach((item) => item.classList.remove("active"));
-  link.classList.add("active");
-  if (link.dataset.nav === "Home") {
-    activeCategory = "All";
-    searchInput.value = "";
-    renderCategories();
-    renderVideos();
-  } else {
-    showToast(`${link.dataset.nav} selected`);
-  }
-  if (window.matchMedia("(max-width: 760px)").matches) document.body.classList.remove("mobile-nav-open");
+  navigateToSection(link.dataset.nav);
+});
+
+playlistGrid.addEventListener("click", (event) => {
+  const playlist = event.target.closest("[data-open-section]");
+  if (playlist) navigateToSection(playlist.dataset.openSection);
 });
 
 document.querySelector(".voice-button").addEventListener("click", () => showToast("Voice search is not available in this demo"));

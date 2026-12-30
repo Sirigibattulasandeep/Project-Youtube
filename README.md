@@ -9,6 +9,7 @@ Open `index.html` in a browser. If you use the VS Code Live Server extension, ri
 ## Included
 
 - Responsive home page with collapsible navigation
+- Interactive sidebar views for Shorts, subscriptions, history, playlists, and Explore
 - Search across the sample video list
 - Topic filters for music, gaming, live videos, and more
 - Keyboard-accessible video preview dialogs with muted, direct Pexels streaming
