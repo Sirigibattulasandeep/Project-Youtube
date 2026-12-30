@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10131d" />
+    <meta name="description" content="Create a StreamLab student project account." />
+    <title>Sign up — StreamLab</title>
+    <link rel="stylesheet" href="auth.css" />
+    <script src="auth.js" defer></script>
+  </head>
+  <body>
+    <main class="auth-wrap">
+      <div class="auth-topline">
+        <a class="auth-brand" href="index.html" aria-label="StreamLab home">
+          <span class="auth-brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 7.4v9.2l7.3-4.6-7.3-4.6Z" /></svg></span>
+          <span>StreamLab</span>
+        </a>
+        <span class="auth-top-note">A video project by Sandeep</span>
+      </div>
+      <section class="auth-panel" aria-labelledby="signupTitle">
+        <div class="auth-form-side">
+          <p class="auth-eyebrow">Join the community</p>
+          <h1 id="signupTitle">Create your account</h1>
+          <p class="auth-subtitle">A few details and you’ll be ready to explore StreamLab.</p>
+          <form class="auth-form" id="signupForm">
+            <div class="field">
+              <label for="signupName">Your name</label>
+              <input id="signupName" name="name" type="text" placeholder="Enter your name" autocomplete="name" minlength="2" required />
+            </div>
+            <div class="field">
+              <label for="signupEmail">Email address</label>
+              <input id="signupEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="signupPassword">Create a password</label>
+              <div class="password-input">
+                <input id="signupPassword" name="password" type="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required />
+                <button class="password-toggle" type="button" data-password="signupPassword" aria-label="Show password">Show</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="confirmPassword">Confirm password</label>
+              <div class="password-input">
+                <input id="confirmPassword" name="confirmPassword" type="password" placeholder="Enter your password again" autocomplete="new-password" minlength="8" required />
+                <button class="password-toggle" type="button" data-password="confirmPassword" aria-label="Show password">Show</button>
+              </div>
+            </div>
+            <button class="auth-submit" type="submit">Create account</button>
+          </form>
+          <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
+          <p class="auth-switch">Already have an account? <a class="auth-link" href="login.html">Log in</a></p>
+          <a class="auth-back" href="index.html">← Back to home</a>
+        </div>
+        <aside class="auth-art" aria-label="About StreamLab">
+          <div class="art-copy"><h2>Find something worth watching.</h2><p>Browse fresh picks across music, gaming, travel, creativity, and more.</p></div>
+          <div class="art-orbit" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l8-5.5-8-5.5Z" /></svg></div>
+          <p class="art-footer">StreamLab is a student project designed and built by Sandeep.</p>
+        </aside>
+      </section>
+    </main>
+  </body>
+</html>

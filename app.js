@@ -319,4 +319,3 @@ playlistGrid.addEventListener("click", (event) => {
 document.querySelector(".voice-button").addEventListener("click", () => showToast("Voice search is not available in this demo"));
 document.querySelector(".create-button").addEventListener("click", () => showToast("Create menu coming soon"));
 document.querySelector(".notification-button").addEventListener("click", () => showToast("You’re all caught up"));
-document.querySelector(".profile-button").addEventListener("click", () => showToast("Account menu coming soon"));
