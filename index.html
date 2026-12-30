@@ -3,9 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0f0f0f" />
-    <meta name="description" content="A YouTube-inspired video browsing interface." />
-    <title>YouTube — Home</title>
+    <meta name="theme-color" content="#10131d" />
+    <meta name="description" content="StreamLab, a video browsing project by Sandeep." />
+    <title>StreamLab — Project by Sandeep</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -18,10 +18,11 @@
         <button class="icon-button menu-button" id="menuButton" aria-label="Toggle navigation" aria-expanded="true">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z" /></svg>
         </button>
-        <a class="brand" href="#home" aria-label="YouTube home">
+        <a class="brand" href="#home" aria-label="StreamLab home">
           <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 7.4v9.2l7.3-4.6-7.3-4.6Z" /></svg></span>
-          <span class="brand-word">YouTube</span><sup>IN</sup>
+          <span class="brand-word">StreamLab</span><sup>DEMO</sup>
         </a>
+        <span class="creator-credit">Made by Sandeep</span>
       </div>
 
       <form class="search-form" id="searchForm" role="search">
@@ -61,7 +62,7 @@
         <a class="nav-link" href="#gaming" data-nav="Gaming"><svg viewBox="0 0 24 24"><path d="M7 8h10a5 5 0 0 1 4.8 6.4l-1 3.5a2 2 0 0 1-3.2 1L15 17H9l-2.6 1.9a2 2 0 0 1-3.2-1l-1-3.5A5 5 0 0 1 7 8Zm0 3v4m-2-2h4m7-1h.1m2 2h.1" /></svg><span>Gaming</span></a>
         <div class="nav-divider"></div>
         <p class="sidebar-note">About&nbsp; Press&nbsp; Copyright<br>Contact us&nbsp; Creators<br>Advertise&nbsp; Developers</p>
-        <p class="sidebar-copy">© 2026 Google LLC</p>
+        <p class="sidebar-copy">StreamLab is a student project<br>Designed and built by Sandeep</p>
       </nav>
     </aside>
 
@@ -76,6 +77,7 @@
       <div class="empty-state" id="emptyState" hidden>
         <div class="empty-icon">⌕</div><h2 id="emptyTitle">No videos found</h2><p id="emptyMessage">Try a different search or category.</p>
       </div>
+      <footer class="project-watermark"><span class="watermark-dot"></span> StreamLab <span class="watermark-separator">·</span> A project by Sandeep</footer>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </body>
