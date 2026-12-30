@@ -13,6 +13,20 @@ const videos = [
   { title: "A quiet morning in the mountains", channel: "Outside In", initials: "O", color: "#628d64", views: "1.8M views", age: "3 weeks ago", duration: "0:13", category: "Travel", video: "https://www.pexels.com/download/video/5744445/", sourcePage: "https://www.pexels.com/video/rocks-and-waterfall-5744445/", image: "photo-1500534623283-312aade485b7", alt: "Open mountain valley at sunrise" },
   { title: "Make your first app with JavaScript", channel: "Code with Sam", initials: "S", color: "#3974a8", views: "183K views", age: "1 week ago", duration: "0:12", category: "Web development", video: "https://www.pexels.com/download/video/6330774/", sourcePage: "https://www.pexels.com/video/close-up-view-of-a-man-doing-computer-programming-6330779/", image: "photo-1531297484001-80022131f5a1", alt: "Laptop showing code on a desk" },
   { title: "A playlist for getting into the flow", channel: "Good Hours", initials: "G", color: "#956698", views: "640K views", age: "1 month ago", duration: "0:07", category: "Music", video: "https://www.pexels.com/download/video/7722992/", sourcePage: "https://www.pexels.com/video/man-playing-guitar-in-a-concert-7722219/", image: "photo-1493225457124-a3eb161ffa5f", alt: "Musician performing on stage" },
+  { title: "Five tiny details that make a room feel calm", channel: "Studio Notes", initials: "N", color: "#bb7853", views: "74K views", age: "3 days ago", duration: "0:07", category: "Design", video: "https://www.pexels.com/download/video/32320383/", sourcePage: "https://www.pexels.com/video/artistic-persona-creating-with-paints-and-brushes-32320383/", image: "photo-1494438639946-1ebd1d20bf85", alt: "Warm, tidy room with a plant and soft light" },
+  { title: "A quick look at how a game controller works", channel: "Level Up Lab", initials: "L", color: "#7066b3", views: "218K views", age: "2 days ago", duration: "0:06", category: "Gaming", video: "https://www.pexels.com/download/video/7855729/", sourcePage: "https://www.pexels.com/video/a-person-using-game-controller-while-playing-7855854/", image: "photo-1593305841991-05c297ba4575", alt: "Gaming controller on a desk" },
+  { title: "A peaceful walk beside the water", channel: "Field Notes", initials: "F", color: "#508779", views: "392K views", age: "4 days ago", duration: "0:13", category: "Travel", video: "https://www.pexels.com/download/video/5744445/", sourcePage: "https://www.pexels.com/video/rocks-and-waterfall-5744445/", image: "photo-1500530855697-b586d89ba3ee", alt: "Green landscape beside a flowing stream" },
+  { title: "A small desk setup for focused work", channel: "Desk Mode", initials: "D", color: "#568b84", views: "105K views", age: "6 days ago", duration: "0:12", category: "Technology", video: "https://www.pexels.com/download/video/6330774/", sourcePage: "https://www.pexels.com/video/close-up-view-of-a-man-doing-computer-programming-6330779/", image: "photo-1516321318423-f06f85e504b3", alt: "Laptop and notebook set up for focused work" },
+  { title: "What happens before the concert starts", channel: "City Sessions", initials: "C", color: "#bd6b61", views: "1.1M views", age: "1 week ago", duration: "0:25", category: "Live", video: "https://www.pexels.com/download/video/7502727/", sourcePage: "https://www.pexels.com/video/crowd-dancing-and-having-fun-listening-to-a-concert-7502882/", image: "photo-1501386761578-eac5c94b800a", alt: "Crowd gathering under concert stage lights" },
+  { title: "A simple way to start sketching every day", channel: "Paper Trails", initials: "P", color: "#c38a55", views: "58K views", age: "2 weeks ago", duration: "0:07", category: "Design", video: "https://www.pexels.com/download/video/32320383/", sourcePage: "https://www.pexels.com/video/artistic-persona-creating-with-paints-and-brushes-32320383/", image: "photo-1513364776144-60967b0f800f", alt: "Paint palette and brushes on a studio table" },
+  { title: "A guitar warm-up before practice", channel: "Maya Makes Music", initials: "M", color: "#bc664a", views: "206K views", age: "2 days ago", duration: "0:07", category: "Music", video: "https://www.pexels.com/download/video/7722992/", sourcePage: "https://www.pexels.com/video/man-playing-guitar-in-a-concert-7722219/", image: "photo-1510915361894-db8b60106cb1", alt: "Hands ready to play an acoustic guitar" },
+  { title: "One tiny JavaScript trick for cleaner code", channel: "Code with Sam", initials: "S", color: "#3974a8", views: "331K views", age: "5 days ago", duration: "0:12", category: "Web development", video: "https://www.pexels.com/download/video/6330774/", sourcePage: "https://www.pexels.com/video/close-up-view-of-a-man-doing-computer-programming-6330779/", image: "photo-1518770660439-4636190af475", alt: "Close-up of a computer board and electronic components" },
+  { title: "An easy lunch with fresh ingredients", channel: "Cook & Learn", initials: "C", color: "#6f9958", views: "824K views", age: "3 weeks ago", duration: "0:07", category: "Cooking", video: "https://www.pexels.com/download/video/32320383/", sourcePage: "https://www.pexels.com/video/artistic-persona-creating-with-paints-and-brushes-32320383/", image: "photo-1504674900247-0877df9cc836", alt: "Colorful meal served on a table" },
+  { title: "A few minutes outside can reset your day", channel: "Outside In", initials: "O", color: "#628d64", views: "152K views", age: "1 month ago", duration: "0:13", category: "Travel", video: "https://www.pexels.com/download/video/5744445/", sourcePage: "https://www.pexels.com/video/rocks-and-waterfall-5744445/", image: "photo-1470770841072-f978cf4d019e", alt: "Quiet mountain lake and evergreen trees" },
+  { title: "How I plan a simple week of learning", channel: "Aarav Creates", initials: "A", color: "#68855a", views: "91K views", age: "2 weeks ago", duration: "0:12", category: "Productivity", video: "https://www.pexels.com/download/video/6330774/", sourcePage: "https://www.pexels.com/video/close-up-view-of-a-man-doing-computer-programming-6330779/", image: "photo-1456324504439-367cee3b3c32", alt: "Open notebook with a weekly plan" },
+  { title: "The view from a quiet trail", channel: "Wander Journal", initials: "W", color: "#a65f46", views: "468K views", age: "6 days ago", duration: "0:13", category: "Travel", video: "https://www.pexels.com/download/video/5744445/", sourcePage: "https://www.pexels.com/video/rocks-and-waterfall-5744445/", image: "photo-1464822759023-fed622ff2c3b", alt: "Mountain peaks above a forest trail" },
+  { title: "Controller details gamers always notice", channel: "Pixel Party", initials: "P", color: "#8b5cc4", views: "697K views", age: "1 week ago", duration: "0:06", category: "Gaming", video: "https://www.pexels.com/download/video/7855729/", sourcePage: "https://www.pexels.com/video/a-person-using-game-controller-while-playing-7855854/", image: "photo-1606144042614-b2417e99c4e3", alt: "Handheld game controller with colorful lights" },
+  { title: "A bright little studio tour", channel: "Studio Notes", initials: "N", color: "#bb7853", views: "119K views", age: "1 month ago", duration: "0:07", category: "Design", video: "https://www.pexels.com/download/video/32320383/", sourcePage: "https://www.pexels.com/video/artistic-persona-creating-with-paints-and-brushes-32320383/", image: "photo-1497366754035-f200968a6e72", alt: "Bright creative workspace with desks and plants" },
 ];
 
 const grid = document.querySelector("#videoGrid");
@@ -31,18 +45,25 @@ const watchedTitles = new Set([
   "Build a beautiful website from scratch",
   "The calmest places to visit this summer",
   "We built a game in 48 hours",
+  "A guitar warm-up before practice",
+  "One tiny JavaScript trick for cleaner code",
+  "A peaceful walk beside the water",
 ]);
 const watchLaterTitles = new Set([
   "The calmest places to visit this summer",
   "Inside a creative studio making big ideas",
   "A beginner's guide to learning guitar",
+  "A small desk setup for focused work",
+  "The view from a quiet trail",
 ]);
 const likedTitles = new Set([
   "Build a beautiful website from scratch",
   "We built a game in 48 hours",
   "A beginner's guide to learning guitar",
+  "A guitar warm-up before practice",
+  "Controller details gamers always notice",
 ]);
-const subscribedChannels = new Set(["Code with Sam", "Wander Journal", "Pixel Party", "Maya Makes Music"]);
+const subscribedChannels = new Set(["Code with Sam", "Wander Journal", "Pixel Party", "Maya Makes Music", "Field Notes", "Level Up Lab", "City Sessions", "Paper Trails"]);
 const playlists = [
   { title: "Watch later", route: "Watch later", description: "Videos saved for another time", titles: [...watchLaterTitles] },
   { title: "Liked videos", route: "Liked videos", description: "Videos you gave a thumbs up", titles: [...likedTitles] },
